@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ochisel"
+version = "1.0"
+description = "Network packet crafter/decoder: TCP/UDP/ICMP/ARP, sniffer, SYN scan, PCAP replay, fuzzer"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OChisel = "ochisel.cli_argument_parser_non_interactive_batch_mode:main"
+
+[tool.setuptools]
+packages = ["ochisel"]

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OChisel
+GenericName=Network Packet Crafter
+Comment=Craft/decode TCP/UDP/ICMP/ARP packets with sniffer, SYN scanner, PCAP replay, fuzzer & checksum lab
+Exec=x-terminal-emulator -e bash -c "sudo /usr/bin/OChisel; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=ONet;
+Keywords=packet;craft;tcp;udp;icmp;arp;sniffer;scan;pcap;fuzz;owlsec;
+StartupNotify=true
