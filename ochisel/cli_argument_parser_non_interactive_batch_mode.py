@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .interrupt import single_interrupt
 from .main_menu import main_menu
 from .terminal_colour_system import C, clear, color
 
@@ -167,6 +168,7 @@ def _cli() -> None:
 
 
 def main() -> None:
+    single_interrupt()
     if len(sys.argv) > 1:
         try:
             _cli()

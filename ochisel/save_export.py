@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .htmlkit import html_page, html_table
 import struct
 import time
 from datetime import datetime
@@ -32,8 +33,20 @@ def _pcap_record(data: bytes, ts: Optional[float] = None) -> bytes:
     return struct.pack("<IIII", sec, us, len(data), len(data)) + data
 
 
+def packet_page(pkt: Packet) -> str:
+    """HTML report of one packet."""
+    body = "<h2>Packet</h2>\n" + html_table(("Field", "Value"), [
+        ("Protocol", pkt.protocol), ("Source", pkt.src_ip), ("Destination", pkt.dst_ip),
+        ("Size", f"{pkt.size} bytes")] + [(str(k), v) for k, v in pkt.meta.items()])
+    body += "<h2>Bytes</h2>\n" + html_table(("Layer", "Offset", "Hex", "Text"), [
+        (name, f"0x{i:04x}", (data[i:i + 16].hex(" "), "b"),
+         "".join(chr(b) if 0x20 <= b < 0x7F else "." for b in data[i:i + 16]))
+        for name, data in pkt.layers for i in range(0, len(data or b""), 16)])
+    return html_page(TOOL, VERSION, f"{DEV} · {SITE}", "Packet Report", [("Time", pkt.ts)], body)
+
+
 def save_packet(pkt: Packet, fmt: str = "all") -> None:
-    """Save packet as bin / hex / txt / pcap (or all)."""
+    """Save packet as bin / hex / txt / pcap / html (or all)."""
     _ensure_report_dir()
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:19]
     saved: List[str] = []
@@ -87,6 +100,11 @@ def save_packet(pkt: Packet, fmt: str = "all") -> None:
             lines.append("")
         lines += ["─" * 68, f"{TOOL}  ·  {DEV}  ·  {SITE}"]
         p.write_text("\n".join(lines), encoding="utf-8")
+        saved.append(str(p))
+
+    if fmt in ("html", "all"):
+        p = REPORT_DIR / f"ochisel_{stamp}.html"
+        p.write_text(packet_page(pkt), encoding="utf-8")
         saved.append(str(p))
 
     for fp in saved:

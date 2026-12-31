@@ -93,11 +93,11 @@ def _post_craft(pkt: Packet) -> None:
         print()
         for k, lbl in [("1","Binary .bin"), ("2","Hex text .hex"),
                         ("3","TXT report .txt"), ("4","PCAP .pcap"),
-                        ("5","All formats")]:
+                        ("5","All formats"), ("6","HTML report .html")]:
             print(f"  {color(f'[{k}]', C.GREEN)}  {lbl}")
         fc  = _ask("Format", "5")
         fmt = {"1":"bin","2":"hex","3":"txt",
-               "4":"pcap","5":"all"}.get(fc, "all")
+               "4":"pcap","5":"all","6":"html"}.get(fc, "all")
         save_packet(pkt, fmt)
 
     print(SEP)

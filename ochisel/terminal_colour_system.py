@@ -86,7 +86,7 @@ def _hit(label: str, value: object, col: str = C.WHITE) -> None:
 TOOL       = "OChisel"
 
 
-VERSION    = "v1.0"
+VERSION    = "v2.0.0"
 
 
 DEV        = "khaled.s.haddad"
